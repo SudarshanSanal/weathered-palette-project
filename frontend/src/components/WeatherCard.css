@@ -1,0 +1,87 @@
+.weather-wrapper {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: relative;
+  z-index: 50; /* BRING CARD TO FRONT */
+}
+
+/* Search Bar */
+.weather-search {
+  display: flex;
+  gap: 10px;
+  z-index: 60;
+}
+
+.weather-input {
+  padding: 10px 14px;
+  width: 270px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+.weather-btn {
+  background: #ffcc00;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.weather-btn:hover {
+  background: #e6b800;
+}
+
+/* Weather Card (Glass) */
+.weather-card-glass {
+  margin-top: 25px;
+
+  width: 500px;
+  padding: 18px 25px;
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20px);
+
+  position: relative;
+  z-index: 80; /* MAKE SURE CARD IS VISIBLE */
+}
+
+/* Icon */
+.weather-icon {
+  font-size: 50px;
+  animation: floatIcon 2.5s ease-in-out infinite;
+  margin-left: -20px;
+  margin-right: 10px;
+}
+
+/* Temperature */
+.weather-temp {
+  font-size: 32px;
+  font-weight: bold;
+  color: white;
+}
+
+.weather-main {
+  color: #f5f5f5;
+}
+
+.weather-sub {
+  color: #dcdcdc;
+  font-size: 14px;
+}
+
+/* Animations */
+@keyframes floatIcon {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
