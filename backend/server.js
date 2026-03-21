@@ -29,10 +29,6 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/", (req, res) =>
-  res.json({ ok: true, msg: "Weathered Palette API Running ✅" })
-);
-
 app.use("/api/auth", authRoutes);       // Register + Login
 app.use("/api/likes", likeRoutes);      // Likes
 app.use("/api/recommend", recommendRoutes);
