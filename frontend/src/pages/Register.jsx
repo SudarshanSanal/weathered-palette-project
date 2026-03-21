@@ -16,7 +16,7 @@ export default function Register() {
     setSuccess("");
 
     try {
-      const res = await API.post("/auth/register", { email, password });
+      const res = await API.post("/api/auth/register", { email, password });
 
       if (res.data.success) {
         setSuccess("Account created successfully! Redirecting to login...");

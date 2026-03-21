@@ -426,7 +426,7 @@ export default function Recommendations({ weather }) {
     const userId = localStorage.getItem("userId");
     if (!userId) return;
 
-    API.get(`/likes/user-likes/${userId}`).then((res) => {
+    API.get(`/api/likes/user-likes/${userId}`).then((res) => {
       if (res.data.success) {
         setLiked(
           (res.data.likes || [])
@@ -449,7 +449,7 @@ export default function Recommendations({ weather }) {
     if (!cond || !country) return;
 
     API.get(
-      `/recommend?condition=${cond}&country=${country}&temp=${temp}&timeTag=${timeTag}`
+      `/api/recommend?condition=${cond}&country=${country}&temp=${temp}&timeTag=${timeTag}`
     ).then((res) => {
       setMovies(shuffle(res.data.movies || []));
       setSongs(shuffle(res.data.songs || []));
@@ -501,10 +501,10 @@ export default function Recommendations({ weather }) {
 
       try {
         if (isLiked) {
-          await API.post("/likes/unlike", { userId, itemId });
+          await API.post("/api/likes/unlike", { userId, itemId });
           setLiked((prev) => prev.filter((id) => id !== itemId));
         } else {
-          await API.post("/likes/like", { userId, itemId, type });
+          await API.post("/api/likes/like", { userId, itemId, type });
           setLiked((prev) => [...prev, itemId]);
         }
       } catch (e) {

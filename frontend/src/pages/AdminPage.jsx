@@ -86,7 +86,7 @@ export default function AdminPanel() {
 
   const loadItems = async () => {
     try {
-      const res = await API.get("/admin/all");
+      const res = await API.get("/api/admin/all");
       if (res.data.success) setItems(res.data.items);
     } catch (err) {
       console.error("LOAD ITEMS ERROR:", err);
@@ -108,9 +108,9 @@ export default function AdminPanel() {
     try {
       let res;
       if (editId) {
-        res = await API.put(`/admin/update/${editId}`, form);
+        res = await API.put(`/api/admin/update/${editId}`, form);
       } else {
-        res = await API.post("/admin/add", form);
+        res = await API.post("/api/admin/add", form);
       }
 
       if (res.data.success) {
@@ -146,7 +146,7 @@ export default function AdminPanel() {
     if (!window.confirm("Delete this item?")) return;
 
     try {
-      const res = await API.delete(`/admin/delete/${id}`);
+      const res = await API.delete(`/api/admin/delete/${id}`);
       if (res.data.success) {
         alert("Item deleted");
         loadItems();

@@ -210,14 +210,27 @@ router.get("/", async (req, res) => {
       Item.find({ type: "song", ...weatherFilter }).sort({ rating: -1 }).lean(),
     ]);
 
-    const foods = await Item.find({
+    const countryCode = (country || "").toUpperCase();
+
+    let foods = await Item.find({
       type: "food",
       ...weatherFilter,
       mealTime: timeTag,
-      country: country.toUpperCase(),
+      country: countryCode,
     })
       .sort({ rating: -1 })
       .lean();
+
+    if (!foods.length) {
+      console.warn(`⚠️ No food found for country ${countryCode}, using fallback food list`);
+      foods = await Item.find({
+        type: "food",
+        ...weatherFilter,
+        mealTime: timeTag,
+      })
+        .sort({ rating: -1 })
+        .lean();
+    }
 
     const mapItem = (it) => {
       if (!it) return null;
