@@ -63,6 +63,7 @@ export default function AdminPanel() {
     mealTime: "",
     country: "",
   });
+  const [searchQuery, setSearchQuery] = useState("");
 
   const updateFilter = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
@@ -204,6 +205,9 @@ export default function AdminPanel() {
         if (filters.mealTime && i.mealTime !== filters.mealTime) return false;
         if (filters.country && i.country !== filters.country) return false;
       }
+      if (searchQuery.trim() !== "") {
+        return i.title.toLowerCase().includes(searchQuery.toLowerCase().trim());
+      }
       return true;
     });
 
@@ -233,6 +237,17 @@ export default function AdminPanel() {
       {/* FILTERS */}
       <div className="bg-white/10 p-4 rounded-lg mb-8 max-w-4xl mx-auto">
         <h2 className="font-bold text-xl mb-3">Filters</h2>
+
+        {/* Text Search */}
+        <div className="mb-4">
+          <label>Search by Title</label>
+          <input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search titles..."
+            className="w-full p-2 rounded bg-gray-200 text-black"
+          />
+        </div>
 
         {/* Weather Filter */}
         <div>

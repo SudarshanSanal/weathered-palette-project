@@ -414,6 +414,7 @@ export default function Recommendations({ weather }) {
   const [movies, setMovies] = useState([]);
   const [songs, setSongs] = useState([]);
   const [foods, setFoods] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const [mIdx, setMIdx] = useState(0);
   const [sIdx, setSIdx] = useState(0);
@@ -460,11 +461,30 @@ export default function Recommendations({ weather }) {
     });
   }, [weather]);
 
+  useEffect(() => {
+    setMIdx(0);
+    setSIdx(0);
+    setFIdx(0);
+  }, [searchQuery]);
+
   const safeLink = useCallback((item) => {
     if (!item) return "";
     const m = item.metadata || {};
     return item.orderLink || m.trailer || m.spotify || m.link || "";
   }, []);
+
+  const filteredMovies = movies.filter((item) =>
+    (!searchQuery ||
+      item.title.toLowerCase().includes(searchQuery.toLowerCase().trim()))
+  );
+  const filteredSongs = songs.filter((item) =>
+    (!searchQuery ||
+      item.title.toLowerCase().includes(searchQuery.toLowerCase().trim()))
+  );
+  const filteredFoods = foods.filter((item) =>
+    (!searchQuery ||
+      item.title.toLowerCase().includes(searchQuery.toLowerCase().trim()))
+  );
 
   const toggleLike = useCallback(
     async (item, type) => {
@@ -495,8 +515,34 @@ export default function Recommendations({ weather }) {
   );
 
   const onPrevSong = useCallback(() => {
-    setSIdx((i) => (i === 0 ? songs.length - 1 : i - 1));
-  }, [songs]);
+    if (!filteredSongs.length) return;
+    setSIdx((i) => (i === 0 ? filteredSongs.length - 1 : i - 1));
+  }, [filteredSongs]);
+
+  const currentMovie = filteredMovies.length
+    ? filteredMovies[mIdx % filteredMovies.length]
+    : null;
+  const currentSong = filteredSongs.length
+    ? filteredSongs[sIdx % filteredSongs.length]
+    : null;
+  const currentFood = filteredFoods.length
+    ? filteredFoods[fIdx % filteredFoods.length]
+    : null;
+
+  const nextMovie = () => {
+    if (!filteredMovies.length) return;
+    setMIdx((i) => (i + 1) % filteredMovies.length);
+  };
+
+  const nextSong = () => {
+    if (!filteredSongs.length) return;
+    setSIdx((i) => (i + 1) % filteredSongs.length);
+  };
+
+  const nextFood = () => {
+    if (!filteredFoods.length) return;
+    setFIdx((i) => (i + 1) % filteredFoods.length);
+  };
 
   return (
     <div className="mt-8 max-w-6xl mx-auto">
@@ -509,27 +555,36 @@ export default function Recommendations({ weather }) {
         Here are your weather-based picks 🍿🎵🍛
       </p>
 
+      <div className="max-w-md mx-auto mb-6">
+        <input
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search by title (movie/song/food)"
+          className="w-full p-2 rounded bg-white/20 text-white placeholder:text-gray-300"
+        />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* MOVIE CARD */}
         <Card
           type="Movie"
           emoji="🎬"
-          item={movies[mIdx % movies.length]}
+          item={currentMovie}
           safeLink={safeLink}
           toggleLike={toggleLike}
-          likedNow={liked.includes(movies[mIdx % movies.length]?._id)}
-          onNext={() => setMIdx((i) => i + 1)}
+          likedNow={liked.includes(currentMovie?._id)}
+          onNext={nextMovie}
         />
 
         {/* SONG CARD */}
         <Card
           type="Song"
           emoji="🎵"
-          item={songs[sIdx % songs.length]}
+          item={currentSong}
           safeLink={safeLink}
           toggleLike={toggleLike}
-          likedNow={liked.includes(songs[sIdx % songs.length]?._id)}
-          onNext={() => setSIdx((i) => i + 1)}
+          likedNow={liked.includes(currentSong?._id)}
+          onNext={nextSong}
           onPrev={onPrevSong}
         />
 
@@ -537,11 +592,11 @@ export default function Recommendations({ weather }) {
         <Card
           type="Meal"
           emoji="🍛"
-          item={foods[fIdx % foods.length]}
+          item={currentFood}
           safeLink={safeLink}
           toggleLike={toggleLike}
-          likedNow={liked.includes(foods[fIdx % foods.length]?._id)}
-          onNext={() => setFIdx((i) => i + 1)}
+          likedNow={liked.includes(currentFood?._id)}
+          onNext={nextFood}
         />
       </div>
     </div>
