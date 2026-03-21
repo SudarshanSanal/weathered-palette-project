@@ -12,11 +12,6 @@ const authRoutes = require("./routes/auth");
 const app = express();
 const path = require("path");
 
-app.use(express.static(path.join(__dirname, "../frontend/build")));
-
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/build/index.html"));
-});
 
 app.use(
   cors({
@@ -36,6 +31,12 @@ app.use("/api/auth", authRoutes);       // Register + Login
 app.use("/api/likes", likeRoutes);      // Likes
 app.use("/api/recommend", recommendRoutes);
 app.use("/api/admin", adminRoutes);     // Admin item operations
+
+app.use(express.static(path.join(__dirname, "../frontend/build")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/build/index.html"));
+});
 
 const primaryUri = process.env.MONGO_URI;
 const fallbackUri = "mongodb://127.0.0.1:27017/weathered_palette";
