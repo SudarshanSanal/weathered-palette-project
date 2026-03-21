@@ -13,12 +13,18 @@ const app = express();
 const path = require("path");
 
 
+const FRONTEND_ROOT = process.env.CORS_ORIGIN || "http://localhost:3000";
 app.use(
   cors({
-    origin: "http://localhost:3000", // your React frontend
-    credentials: true,               // allow cookies / tokens
+    origin: FRONTEND_ROOT,
+    credentials: true,
   })
 );
+
+app.use((req, res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+  next();
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
