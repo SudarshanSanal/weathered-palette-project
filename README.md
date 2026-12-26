@@ -14,6 +14,8 @@
 
 **A cinematic weather experience that turns live conditions into personalized movies, songs, and meals.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Weathered%20Palette-22C55E?logo=render&logoColor=white)](https://su-booking.onrender.com)
+
 [Features](#-features) · [How It Works](#-how-it-works) · [Architecture](#-architecture) · [Run Locally](#-run-locally) · [API](#-api-overview)
 
 </div>
@@ -25,6 +27,8 @@
 Weathered Palette is a full-stack MERN application that asks **“What should I enjoy in this weather?”** It combines live OpenWeather data with a MongoDB catalogue to create a context-aware entertainment and food experience.
 
 The interface changes with the atmosphere: a cinematic background, weather-aware greetings, dynamic recommendations, and smooth card navigation make every search feel like a small story.
+
+> 🚀 **Try the live project:** [https://su-booking.onrender.com](https://su-booking.onrender.com)
 
 <div align="center">
 
